@@ -57,9 +57,31 @@ interface SongRepository {
 
 class RealSongRepository(private val context: Context) : SongRepository {
 
+//    override fun songs(): List<Song> {
+//        return sortedSongs(makeSongCursor(null, null))
+//    }
+
+
     override fun songs(): List<Song> {
-        return sortedSongs(makeSongCursor(null, null))
+        return listOf(
+            Song(
+                1L,
+                "My Test Song",
+                1,
+                2026,
+                180000L,
+                "/storage/emulated/0/Music/test.mp3",
+                0L,
+                1L,
+                "My Test Album",
+                1L,
+                "My Test Artist",
+                "My Test Composer",
+                "My Test Artist"
+            )
+        )
     }
+
 
     override fun songs(cursor: Cursor?): List<Song> {
         val songs = arrayListOf<Song>()
