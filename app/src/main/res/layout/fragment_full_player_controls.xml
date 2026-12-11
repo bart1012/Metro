@@ -87,9 +87,9 @@
         android:singleLine="true"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="12sp"
-        app:layout_constraintBottom_toBottomOf="@+id/progressSlider"
+        app:layout_constraintBottom_toBottomOf="@+id/waveformSeekBar"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/progressSlider"
+        app:layout_constraintTop_toTopOf="@id/waveformSeekBar"
         tools:text="@tools:sample/date/hhmmss" />
 
     <com.google.android.material.slider.Slider
@@ -106,6 +106,34 @@
         tools:ignore="RtlHardcoded,UnusedAttribute"
         tools:progress="20" />
 
+    <com.masoudss.lib.WaveformSeekBar
+        android:id="@+id/waveformSeekBar"
+        app:layout_constraintTop_toBottomOf="@id/progressSlider"
+        app:wave_progress="33"
+        app:wave_max_progress="100"
+        app:wave_width="5dp"
+        app:wave_gap="2dp"
+        app:wave_min_height="5dp"
+        app:wave_corner_radius="2dp"
+        app:wave_background_color="@color/white"
+        app:wave_progress_color="@color/blue"
+        app:wave_gravity="center"
+        app:wave_padding_top="2dp"
+        app:wave_padding_Bottom="2dp"
+        app:wave_padding_right="2dp"
+        app:wave_padding_left="2dp"
+        app:wave_visible_progress="50"
+        app:marker_color="@color/red"
+        app:marker_width="1dp"
+        app:marker_text_color="@color/colorAccent"
+        app:marker_text_padding="2dp"
+        app:marker_text_size="12dp"
+        android:layout_height="100dp"
+        android:layout_width="0dp"
+        app:layout_constraintEnd_toStartOf="@id/songTotalTime"
+        app:layout_constraintStart_toEndOf="@id/songCurrentProgress"
+        />
+
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/songTotalTime"
         android:layout_width="wrap_content"
@@ -116,9 +144,9 @@
         android:singleLine="true"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="12sp"
-        app:layout_constraintBottom_toBottomOf="@+id/progressSlider"
+        app:layout_constraintBottom_toBottomOf="@+id/waveformSeekBar"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/progressSlider"
+        app:layout_constraintTop_toTopOf="@id/waveformSeekBar"
         tools:text="@tools:sample/date/hhmmss" />
 
 
@@ -166,7 +194,7 @@
         app:layout_constraintEnd_toStartOf="@+id/nextButton"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toEndOf="@+id/previousButton"
-        app:layout_constraintTop_toBottomOf="@+id/progressSlider"
+        app:layout_constraintTop_toBottomOf="@+id/waveformSeekBar"
         app:srcCompat="@drawable/ic_pause_white_64dp"
         tools:tint="@color/md_black_1000" />
 

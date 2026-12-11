@@ -45,6 +45,7 @@ import code.name.monkey.retromusic.service.MusicService
 import code.name.monkey.retromusic.util.PreferenceUtil
 import code.name.monkey.retromusic.util.color.MediaNotificationProcessor
 import com.google.android.material.slider.Slider
+import com.masoudss.lib.WaveformSeekBar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -64,6 +65,9 @@ class FullPlaybackControlsFragment :
 
     override val progressSlider: Slider
         get() = binding.progressSlider
+
+    override val waveformSeekBar: WaveformSeekBar
+        get() = binding.waveformSeekBar
 
     override val shuffleButton: ImageButton
         get() = binding.shuffleButton
@@ -97,6 +101,13 @@ class FullPlaybackControlsFragment :
         binding.text.setOnClickListener {
             goToArtist(requireActivity())
         }
+        binding.waveformSeekBar.setSampleFrom(
+            intArrayOf(
+                10, 30, 60, 80, 40, 20, 90,
+                50, 30, 70, 100, 40, 20, 60,
+                80, 30, 50, 90, 20, 40
+            )
+        )
     }
 
     public override fun show() {

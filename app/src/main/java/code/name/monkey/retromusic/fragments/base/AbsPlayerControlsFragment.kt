@@ -18,6 +18,7 @@ import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.graphics.PorterDuff
 import android.os.Bundle
+import android.view.MotionEvent
 import android.view.View
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
@@ -40,6 +41,8 @@ import code.name.monkey.retromusic.util.MusicUtil
 import code.name.monkey.retromusic.util.PreferenceUtil
 import code.name.monkey.retromusic.util.color.MediaNotificationProcessor
 import com.google.android.material.slider.Slider
+import com.masoudss.lib.SeekBarOnProgressChanged
+import com.masoudss.lib.WaveformSeekBar
 
 /**
  * Created by hemanths on 24/09/17.
@@ -62,6 +65,8 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
 
     open val progressSlider: Slider? = null
 
+    open val waveformSeekBar: WaveformSeekBar? = null
+
     open val seekBar: SeekBar? = null
 
     abstract val shuffleButton: ImageButton
@@ -81,7 +86,8 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
     override fun onUpdateProgressViews(progress: Int, total: Int) {
         if (seekBar == null) {
             progressSlider?.valueTo = total.toFloat()
-
+            waveformSeekBar?.maxProgress = total.toFloat()
+            waveformSeekBar?.progress =  progress.toFloat().coerceIn(waveformSeekBar?.progress, waveformSeekBar?.maxProgress)
             progressSlider?.value =
                 progress.toFloat().coerceIn(progressSlider?.valueFrom, progressSlider?.valueTo)
         } else {
@@ -116,6 +122,49 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
                 onStopTrackingTouch(slider.value.toInt())
             }
         })
+
+        seekBar?.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                onProgressChange(progress, fromUser)
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {
+                onStartTrackingTouch()
+            }
+
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {
+                onStopTrackingTouch(seekBar?.progress ?: 0)
+            }
+        })
+    }
+
+    private fun setUpProgressWaveform() {
+        waveformSeekBar?.onProgressChanged = object : SeekBarOnProgressChanged {
+            override fun onProgressChanged(
+                waveformSeekBar: WaveformSeekBar,
+                progress: Float,
+                fromUser: Boolean
+            ) {
+                onProgressChange(progress.toInt(), fromUser)
+            }
+        }
+
+        waveformSeekBar?.setOnTouchListener { view, event ->
+            when (event.actionMasked) {
+
+                MotionEvent.ACTION_DOWN -> {
+                    onStartTrackingTouch()
+                }
+
+                MotionEvent.ACTION_UP -> {
+                    onStopTrackingTouch(
+                        (view as WaveformSeekBar).progress.toInt()
+                    )
+                }
+            }
+
+            false
+        }
 
         seekBar?.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
@@ -192,6 +241,7 @@ abstract class AbsPlayerControlsFragment(@LayoutRes layout: Int) : AbsMusicServi
 
     override fun onStart() {
         super.onStart()
+        setUpProgressWaveform()
         setUpProgressSlider()
         setUpPrevNext()
         setUpShuffleButton()
